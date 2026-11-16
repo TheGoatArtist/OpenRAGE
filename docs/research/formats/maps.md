@@ -101,9 +101,10 @@ map in the base game's archive stays within ±80,000.
 
 ### Other map files
 
-Each map also has `<map>.ambient`, `<map>.sbsp`, `<map>.script` and `<map>.bfoliage`, a
+Each map also has `<map>.ambient` (the ambient lighting of dynamic models, see
+[ambient.md](ambient.md)), `<map>.sbsp`, `<map>.script` and `<map>.bfoliage`, a
 `globalshadows2.bin`, map-local material declarations (such as `mega.decl`) and a
-`generated/buildgame/game/<…>/<map>.mapresources` list. None has been studied yet.
+`generated/buildgame/game/<…>/<map>.mapresources` list. The others haven't been studied yet.
 
 ## Open questions
 
