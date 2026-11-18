@@ -70,6 +70,49 @@ Program names refer to the archive's `renderProg` entries (479 of them).
 So almost every RAGE world and model surface needs the megatexture page codec before it can be
 shown with its own textures.
 
+### Sky materials
+
+Added 2026-11-17. Maps draw their sky with `sky.bmodel` in `_combo/`: dusty8's is a 24-vertex
+box about 140,000 units across with the material `textures/skies/gskydome`, and wasteland1's a
+dome over two million units across with `models/mapobjects/skies/chumpskywrap`. Sky materials
+use one of two render programs (`stageprogram`), and their behaviour below comes from reading the
+`renderProg` entries. No program text was copied.
+
+- **`skyboxmerge`** (dusty8). The backdrop is a cube map (`envmap`, here `env/gskydome_px`, a
+  1024² BC1 cube map despite the `_px` name), looked up along the direction from the eye to the
+  sky model. Three cloud layers (`transmap`, `transmap1`, `transmap2`) lie on an imagined dome:
+  a layer's texture coordinates are the view direction's horizontal part, times a quarter (the
+  first layer 1.9 times that). The first two layers scroll by `smatrix`, the third by `smatrix1`.
+  The layers are added to the backdrop, scaled by `color` and by the square of the direction's
+  height, so they thin out toward the horizon. `skyscale` scales the backdrop. The program works
+  on colours as stored, in gamma space.
+- **`skydrawandscroll`** (the wasteland domes). The backdrop is a YCoCg image (`spare1map`) on
+  the dome's own texture coordinates. A scrolling cloud layer (`transmap`, times `cloudscale`) is
+  added, faded by a height fog factor from global parameters. The program can also mix in a
+  second layer (`transmap1`) through a mask (`fadeMap`), but no material in the game sets one.
+
+Which maps use which: `skyboxmerge` for dusty8 and dam_facility; `skydrawandscroll` for
+wasteland1, wellspring, prison, ghost_hideout, authority_base and online_meteor. The other maps,
+wasteland2 among them, have a 16-byte `sky.bmodel` with no surfaces, so their sky must come from
+somewhere else, perhaps an entity (not checked).
+
+Scroll offsets are written as expressions, such as `smatrix.w	time * temp5`, with
+`temp5	0.015000` set in the same material.
+
+**Scaled images.** A material image written `scale( <image>, <factors> )` is baked into its own
+image, named `scale_<image>_<factors>_`, each factor as written with its dots made underscores.
+For example, `scale( models/mapobjects/skies/clouds1 , 4.0 )` is
+`generated/textures/scale_models/mapobjects/skies/clouds1_4_0_.bimage`. Any part of the path
+longer than 30 characters is split every 30 characters with a `/`: `hlchumpskyclouds` scaled by
+4, 4, 4 and 1 is `.../skies/hlchumpskyclouds_4_0_4_0_4_0_1/_0_.bimage`. The split rule was
+inferred from all 69 `scale_` images in the archive. The colour is pre-multiplied, and
+`color { 0.25, ... }` in dusty8's sky takes the factor of 4 back out.
+
+The engine experiment draws both kinds with its own shaders, which follow this description.
+dusty8's sky shows a level horizon with upright distant mesas, so the cube map's faces match
+Doom 3's orientation. wasteland1's dome shows its clouds and a clean zenith. The fog factor is
+left out, since its global parameters are unknown.
+
 ### Engine test
 
 In the engine experiment, a test material using RAGE's YCoCg sky texture
@@ -81,5 +124,9 @@ YCoCg.
 ## Open questions
 
 - What `virtualtexturefeedbackfloat` holds.
-- What each render program does, from the `renderProg` entries.
+- What each render program does, from the `renderProg` entries (the two sky programs are
+  described above).
+- The values of the global sky parameters `exposure` and `skyColor` (taken as 1 for now), and
+  `skyFogCutoffHeight` and `fogScale` (left out for now).
+- Where the maps with an empty `sky.bmodel` get their sky.
 - Whether RAGE's diffuse textures are all YCoCg, as in Doom 3 BFG, or only some.
