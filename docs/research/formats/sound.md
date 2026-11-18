@@ -137,8 +137,17 @@ keys: reverb zones, guess), `idTarget_StartSoundShader`, `idSoundTrigger` and `i
 **Music** isn't placed as speakers. Race tracks name it in their race entity's `raceSounds`:
 dusty8 has `flythroughMusic` `music/dusty8_intro` for the intro fly-through, `inraceMusic`
 `music/rednoteaudio/wasteland1_vehicle_level02` during the race, and countdown beeps and an end
-horn. The levels' `music/maps/<map>/level_one` to `level_three` look like intensity levels chosen
-by the game during combat (guess, from the names).
+horn. Each race has its own `raceSounds`: dusty8 holds seven races (`idVehicleRaceEncounter`,
+each in its own layer), all with the same in-race track. wasteland1, wasteland2 and online_meteor
+hold race events too (15, 12 and 5), with their own music. The levels'
+`music/maps/<map>/level_one` to `level_three` exist only for interior levels (authority_base,
+damfac, deadcity, distillery, ghost_hideout, jackal_valley, plaza, power_surge, prison, rcbb and
+well). They look like intensity levels chosen by the game during combat (guess, from the names).
+No entity names them. The worldspawn's `mapType` doesn't separate race tracks from the open world:
+dusty8 is `MAPTYPE_OUTDOOR` like wasteland1.
+
+OpenRAGE's engine experiment loops dusty8's in-race track as the map's music, since it can't run
+races yet.
 
 ## Open questions
 
