@@ -41,6 +41,7 @@ research/
 - [formats/bcm.md](formats/bcm.md): the `.bcm` collision model format
 - [formats/ambient.md](formats/ambient.md): the `.ambient` ambient lighting of dynamic models, and the lights that also light them
 - [formats/sound.md](formats/sound.md): sound declarations, samples, the streamed audio files and map speakers
+- [formats/swf.md](formats/swf.md): the Flash GUIs (`.swf`, `.bswf`), how they differ from Doom 3 BFG's, and the HUD
 - [engine/megatexture-streaming.md](engine/megatexture-streaming.md): what OpenRAGE's engine already has for megatexture streaming, what's missing, and a proposed pipeline
 
 ## First targets
