@@ -27,6 +27,12 @@ same nested `key = value;` syntax as map entities. The keys seen so far:
   `SSG_MUSIC`), `soundChannel` (such as `SND_CHANNEL_MUSIC1`) and `soundShaderFlags`, a list of
   flags such as `SSF_GLOBAL SSF_OMNIDIRECTIONAL SSF_LOOPING SSF_NO_RANDOM_OFFSET SSF_AUTO_RESTART`.
 
+Other keys: `minDistance` and `maxDistance` (in game units: 3,072 and 35,000 for a rocket
+explosion), `pitch { min, max, granularity }`, `falloff` (a curve such as `sound/falloffs/slow`),
+`shakes`, `lfeVolume`, and `lowPassMinDistance` with `lowPassStrength`. Many declarations give no
+distances or volume at all, leaving them to the map speaker that plays them. OpenRAGE's engine
+experiment turns declarations into Doom 3 sound shaders and plays them.
+
 Some declarations are marked implicitly generated and are named after the file itself, with
 `.wav` in the name (`sound/soundscape/airy/deepshaft_01.wav.decl`). Map entities refer to both
 kinds. The biggest folders are voice (`vo/english`, 3,038), ambience (`sound/ambience`, 455) and
@@ -116,7 +122,12 @@ Each has a position (`edit.spawnPosition`), a `soundShader` naming a sound decla
 - `volume { min, max }` in dB (-20 to -5 in dusty8);
 - `soundShaderFlags` (usually `SSF_LOOPING`).
 
-dusty8's speakers are wind, insects, birds, balloon camera propellers and crowd cheering. These are
+Some speakers also have `wait` and `random` (seconds between plays, give or take), and
+`waitForTrigger`, as Doom 3's speakers do.
+
+dusty8's speakers are wind, insects, birds, balloon camera propellers and crowd cheering.
+OpenRAGE's engine experiment places them as Doom 3 speakers, treating their distances as inches,
+and they sound right in dusty8. These are
 close to Doom 3's `speaker` entities (`s_shader`, `s_mindistance`, `s_maxdistance`, `s_volume`,
 `s_looping`).
 
