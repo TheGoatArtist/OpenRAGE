@@ -40,6 +40,7 @@ research/
 - [formats/maps.md](formats/maps.md): a map's world BSP (`.proc`) and entities (`.entities`)
 - [formats/bcm.md](formats/bcm.md): the `.bcm` collision model format
 - [formats/ambient.md](formats/ambient.md): the `.ambient` ambient lighting of dynamic models, and the lights that also light them
+- [formats/sound.md](formats/sound.md): sound declarations, samples, the streamed audio files and map speakers
 - [engine/megatexture-streaming.md](engine/megatexture-streaming.md): what OpenRAGE's engine already has for megatexture streaming, what's missing, and a proposed pipeline
 
 ## First targets
@@ -47,7 +48,7 @@ research/
 1. ~~**Game install inventory.**~~ Done. See above.
 2. **Archive format.** Mostly done for `.resources` / `.patch`; see
    [formats/resources-archive.md](formats/resources-archive.md). `streamed.resources` and
-   `.streamed` files are still unknown.
+   `.streamed` hold sample audio; see [formats/sound.md](formats/sound.md).
 3. **Megatexture page data.** The file layout is done; see
    [formats/megatexture-pages.md](formats/megatexture-pages.md). The image compression inside
    each page is still unknown.

@@ -108,7 +108,8 @@ Each map also has `<map>.ambient` (the ambient lighting of dynamic models, see
 
 ## Open questions
 
-- `streamed.resources`, from which the two open-world maps stream their world collision.
+- Where the two open-world maps stream their world collision from (not `streamed.resources`,
+  which holds only audio; see [sound.md](sound.md)).
 - How RAGE decides visibility without portals (perhaps the occlusion models).
 - The other map files above.
 - How `layers` decide which entities exist in a given race or mission.

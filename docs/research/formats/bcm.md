@@ -80,14 +80,15 @@ With this layout every table fits its block, and every file ends at its closing 
 the base archive's 4,996 files and all 1,569 of the multiplayer archive's. The exceptions:
 
 - **`wasteland1` and `wasteland2`'s `world.bcm`** (112 KB and 59 KB) list their blocks' entries
-  but not the blocks themselves. The two open-world hubs stream their world collision from
-  `base/streamed.resources`, a 904 MB file in a different format (it starts `00 16 00 A4`), not
-  studied yet.
+  but not the blocks themselves, so the two open-world hubs stream their world collision from
+  somewhere. It was first thought to be `base/streamed.resources`, but that file turned out to
+  hold only sample audio (see [sound.md](sound.md)). Where the blocks are is still unknown.
 - One race trigger file doesn't end with the magic (not looked at yet).
 
 ## Open questions
 
-- `streamed.resources`, which holds the open-world maps' collision (and perhaps more).
+- Where the open-world maps' streamed collision blocks are (not `streamed.resources`, which
+  holds only audio).
 - The contents bits beyond the Doom 3 ones, and the material record's other words.
 - The edge flag `0x4000` (perhaps Doom 3's "internal edge").
 - The header's unknown fields.

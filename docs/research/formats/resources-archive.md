@@ -8,7 +8,8 @@
 - Tools used: hex dumps, then [tools/resources.py](../../../tools/resources.py), written from these notes.
 - Confidence: **verified** for the header, the table layout and the compression (every entry in
   five archives); **partially verified** for how DLC and patch archives relate to the base archive;
-  **unknown** for the last 20 bytes of each entry and for `streamed.resources` / `.streamed`.
+  **unknown** for the last 20 bytes of each entry. `streamed.resources` and `.streamed` are
+  described in [sound.md](sound.md).
 - Date: 2026-10-30
 
 ## What we know
@@ -102,7 +103,8 @@ it.
     so it might be a loader version or type code.
   - Word 5 is 0, 1 or 8 and looks like flags.
 - **How exactly the engine decides** that a DLC entry's data is in the base archive.
-- **`streamed.resources` and `english.streamed`** have no header or table. They are probably found
-  through the `sample` entries' language records and word 1 above.
+- ~~**`streamed.resources` and `english.streamed`**~~ Solved (2026-11-17): they have no header
+  or table, and hold the audio of `sample` entries, one after another in table order, found through
+  the entries' language records. See [sound.md](sound.md).
 - **How the game chooses between archives at runtime:** load order, `mp/` versus `base/`, and the
   `hashSeed` in `dlc3/info.txt`.
