@@ -85,9 +85,28 @@ values, the rest pose matches the file's own inverse matrices exactly.
 weapon, the third-person player bodies and the characters. The 7 that don't are vehicle bodies
 (`vehicles/class2/player`, `monarch`, `radrod` and others).
 
+### Animations
+
+The Tool Kit's text animations (`.md6anim`, `MD6Version 5`) give, for every frame, every joint's
+rotation (a quaternion), scale and position relative to its parent. They also have a header with
+the frame count, the frame rate (30), the joint count and bounds, plus the joint list and masks. In
+them the `origin` joint sits at (0, 0, 0), while in the mesh's rest pose it's at eye height, so
+first-person animations place the arms relative to the camera.
+
+The game's compiled animations (`.bmd6anim`, 6,220 of them) are heavily compressed: the hands' idle
+is 4,981 bytes against 358 KB of text. What's known so far:
+- a magic, a Unix time, `-1`, then the source file's name (little-endian length);
+- the bounds as rounded 16-bit numbers;
+- a block of 16-bit fields that starts with its own size (the rest of the file), then the frame
+  count, the frame rate and a run of offsets, several of them the same in every file;
+- per-joint tables, a `_FRAMESET_` marker and bit-packed data.
+
+The rest isn't decoded. Until it is, OpenRAGE's engine experiment uses the Tool Kit's text
+animations.
+
 ## Open questions
 
 - The 13 bytes at 0x20, the skeleton block's unknown fields, and the 13 bytes after each mesh.
 - The exact scales of the third and fourth weights.
 - What's different about the 7 vehicle models.
-- The animation format (`.bmd6anim`).
+- The compressed animation format (`.bmd6anim`), past its header.
