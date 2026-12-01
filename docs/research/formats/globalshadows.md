@@ -70,7 +70,10 @@ holds only dynamic models, since land materials cast no shadows, and the land is
 `1 - density × 0.88` where that map says the sun is blocked. Taking "full dark" to mean as dark as
 the baked shadows, 0.88 was measured on dusty8: the baked shadow of a rail on the track's dirt is
 0.21 to 0.26 of the sunlit dirt's brightness on screen, and a model's shadow on the same dirt
-matches it (0.23) at 0.88. The shadows aren't shortened or clipped below the model yet.
+matches it (0.23) at 0.88. Like RAGE's, they're shortened (0.9 added to the height of a
+second, dim-shadow-only copy of the sun's direction) and fade out below the model, by an
+approximation of the clip plane: a fixed drop of 160 units below the part of the model casting
+them.
 `globalshadows2.bin` isn't used yet.
 
 ## Open questions
