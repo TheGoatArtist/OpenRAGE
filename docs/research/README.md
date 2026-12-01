@@ -40,6 +40,7 @@ research/
 - [formats/maps.md](formats/maps.md): a map's world BSP (`.proc`) and entities (`.entities`)
 - [formats/bcm.md](formats/bcm.md): the `.bcm` collision model format
 - [formats/ambient.md](formats/ambient.md): the `.ambient` ambient lighting of dynamic models, and the lights that also light them
+- [formats/globalshadows.md](formats/globalshadows.md): `globalshadows2.bin`, each outdoor map's baked sun shadow map of the static world
 - [formats/sound.md](formats/sound.md): sound declarations, samples, the streamed audio files and map speakers
 - [formats/md6.md](formats/md6.md): the compiled skeletal models (`.bmd6model`): skeleton, vertices and weights
 - [formats/swf.md](formats/swf.md): the Flash GUIs (`.swf`, `.bswf`), how they differ from Doom 3 BFG's, and the HUD
