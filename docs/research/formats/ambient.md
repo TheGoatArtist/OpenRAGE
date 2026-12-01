@@ -9,8 +9,8 @@
   engine experiment, which lights models with these samples.
 - Confidence: **verified** for the file layout (every file parses and ends exactly where the
   counts say), that samples are world positions with colours, and that the last colour faces down;
-  **inferred** for the order of the other colours and their scale; **unknown** for the octree's
-  bounds and whether the open-world maps' positions are scaled.
+  **inferred** for the order of the other colours and their scale; **verified** for how the
+  octree is looked up (below); **unknown** for whether the open-world maps' positions are scaled.
 - Date: 2026-11-15
 
 ## What we know
@@ -43,6 +43,25 @@ A child with the high bit set (`0x8000`) is a leaf, and its low 15 bits are a sa
 otherwise it's a node number. In every file the counts give the file's size exactly; no child is 0,
 leaf numbers stay below the sample count, and node numbers below the node count. dusty8 has 1,925
 nodes and 58 samples; the largest, wasteland1, 1,055 samples.
+
+**Looking a point up** (added 2026-11-30, verified on five maps): the root, node 0, covers the
+whole range of the 16-bit positions, -32,768 to 32,768 on each axis. Each node halves its box on
+all three axes, and the child for a point is x + 2y + 4z, where each is 1 if the point is in the
+upper half on that axis (at or above the middle). Walking down from the root ends at a leaf, the
+point's sample. Leaves sit 5 to 10 levels deep. This was found by walking the tree from each
+sample's own position, for every candidate box (this cube, the samples' box, the cube around them)
+and every assignment of axes to the child bits and of halves to 0 and 1. Only this one comes back to
+the samples:
+- **dusty8:** all 58 samples;
+- **ghost_hideout:** 327 of 353;
+- **wellspring:** 266 of 300;
+- **subway_town:** 328 of 399;
+- **wasteland1:** 1,012 of 1,055.
+
+The next best guess (z's halves swapped) manages 47, 112, 129, 182 and 600. On the smaller maps a
+sample that doesn't come back lands on a neighbour about 110 units away, so the build gives some
+cells to a nearby sample. On wasteland1, 43 samples land on samples about 37,000 units away, not
+yet explained. Points outside the cube are clamped to it.
 
 ### Sample
 
@@ -84,8 +103,7 @@ objects.
 
 ## Open questions
 
-- The octree's bounds (perhaps the map's bounds), so that a point can be looked up the way the
-  game does. Until then, the nearest sample is a stand-in.
+- Why 43 of wasteland1's samples walk to samples far away.
 - Whether +X and +Y (the first and third colours) could be the other way round.
 - The scale the game applies (`r_buildAmbientScale` at build time, `r_ambientChannelScale` at run
   time).
