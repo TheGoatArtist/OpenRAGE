@@ -129,8 +129,13 @@ less than 1/60 of it).
 
 Each frame the walking bob is worked out first. Then the step and the landing are added to the view
 and the hands, then the hands' lag and sway (below), then a scale (1 unless the game fades it), and
-last the crouch easing. The view offset goes along the world's up and the pitch and roll are added
-to the view's angles, as in Doom 3 (inferred). The hands sit at the eye without the walking bob.
+last the crouch easing.
+
+The camera then takes the result, after its kicks and before its screen effects: the view offset is
+added to the view's origin in world space, the bob's pitch and yaw (always 0) are added to the
+view's angles, and its roll replaces the view's roll, a kick's roll included. A camera can turn this
+off, but the player's has it on except in a few special cases. The hands are placed from the view
+before this, so they take none of the walking bob.
 
 ## First-person hands
 
@@ -225,8 +230,6 @@ with the sway.
 
 ## Open questions
 
-- Where exactly the view offset, pitch and roll are added to the rendered view (taken to be as in
-  Doom 3), and whether the hands' axes include the bob's pitch and roll (taken not to).
 - What the landing's water factor is, and the fall damage.
 - When the lag and sway scale is faded from 1.
 - How the melee offset and combo interval shape the fists' punches.
