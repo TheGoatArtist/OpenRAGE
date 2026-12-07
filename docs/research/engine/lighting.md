@@ -127,6 +127,23 @@ steps of RAGE's image:
 
   `depthBasedColorGrading` can blend the grading out with depth of field. A screen border overlay
   is commented out. Dusty8 desaturates by 0.24 and brightens by 1.12.
+
+  **The colour balance table** is rebuilt from these parameters each frame ("Setup Color
+  Grading"), 256 entries by red, green, blue and alpha, each channel from its own component of each
+  parameter, and uploaded as the `cbConversionLUT` image. Entry x (0 to 255) is computed like this:
+  1. It moves by `cbShadow`. A positive setting is weighted by a bell, 1/3 − ((x − 127.5)/127.5)²/3
+     (0 at both ends, 1/3 in the middle); a negative one by (256 − x)/(272 − x). The result is
+     rounded down to a whole number.
+  2. It moves by `cbMidtone` times (2/3 minus the bell), rounded down.
+  3. It moves by `cbHighlight`, weighted by x/(x + 16) when positive or by the bell when negative,
+     rounded down.
+  4. Dodge, burn, multiply and screen combine into one linear remap. With s = (1 − screen)/burn,
+     the value becomes v × multiply × s/(1 − dodge)/255 + (1 − s). (Burn and 1 − dodge each have
+     0.00001 added against division by zero.)
+  5. The black level b lifts it, as b + (1 − b) × that, and it's stored as a byte, clamped to 0–255.
+
+  With the default settings (no shifts, dodge 0, burn 1, multiply 1, screen 0, black level 0)
+  the table is the identity.
 - **Fog:** each program ends by blending towards `fogColor`. The fog amount is 2 to the power of
   minus the clamped distance beyond `fogStart` (up to `fogEnd`) times `fogScale`. Dusty8's fog
   colour is a pale blue-grey (0.53, 0.57, 0.64), with a scale of 0.000045.
@@ -182,7 +199,6 @@ weapons) "as a unit".
 ## Open questions
 
 - `primeLightMin`, and what is rendered into `_environment`.
-- How `_colorBalanceLUT` is built from the colour balance parameters.
 - How the game uses the baked sun shadow map per model, and how its depths are encoded (see
   [../formats/globalshadows.md](../formats/globalshadows.md)).
 - The blur and the high-quality version of the dim shadow draw.
