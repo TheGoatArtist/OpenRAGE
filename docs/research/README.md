@@ -45,6 +45,7 @@ research/
 - [formats/md6.md](formats/md6.md): the compiled skeletal models (`.bmd6model`): skeleton, vertices and weights
 - [formats/swf.md](formats/swf.md): the Flash GUIs (`.swf`, `.bswf`), how they differ from Doom 3 BFG's, and the HUD
 - [engine/lighting.md](engine/lighting.md): how RAGE lights its models and draws its dim shadows, from its own render programs
+- [engine/player.md](engine/player.md): the player's movement, view, sprint and first-person hands (placement and field of view)
 - [engine/megatexture-streaming.md](engine/megatexture-streaming.md): what OpenRAGE's engine already has for megatexture streaming, what's missing, and a proposed pipeline
 
 ## First targets
