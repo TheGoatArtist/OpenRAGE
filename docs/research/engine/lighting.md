@@ -95,9 +95,12 @@ The values above are set per model from the lights that reach it and its ambient
 
 - **Channel lights:** the six colours of the model's `.ambient` sample, each byte over 255, times
   `r_ambientChannelScale`.
-- **Prime light direction:** the directions of the lights reaching the model, combined.
-  `r_dimShadowHeightTweak` (0.9 by default) is added to the result's height before normalizing, so
-  models are shaded from the same steeper direction as the dim shadows.
+- **Prime light direction:** the unit directions to the lights reaching the model, each weighted
+  by the length of the light's colour at the model (after `r_dynamicLightingScale`, 1 by default)
+  times the light's `dimShadowStretch` (1 unless set, and no map sets it), are summed. The sum's
+  height is clamped at 0, then `r_dimShadowHeightTweak` (0.9 by default) is added to it before
+  normalizing. So models are shaded from the same steeper direction as the dim shadows, and a
+  brighter light (or a larger stretch) tilts less.
 - **Prime light colour:** each light contributes its colour times how far its direction lies
   along the prime direction, times `r_primeLightScale`.
 - **Direct channels:** what's left of each light is spread over the six channels by its
