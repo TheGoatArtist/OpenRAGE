@@ -84,6 +84,11 @@ taken to be **+X, −X, +Y, −Y, +Z, −Z** (the order of id's cube maps):
   so a mirrored assignment isn't excluded.
 - The box shows the stored values about as they are, so the colours are taken as sRGB 0–255 at
   scale 1.
+- RAGE's model programs (added 2026-12-04, see [../engine/lighting.md](../engine/lighting.md))
+  light models with six colours, `channelLight0` to `5`, for +X, −X, +Y, −Y, +Z and −Z. Each is
+  weighted by the normal's component along its axis, clamped at 0, so the weights are linear, not
+  squared, and the colours are used in display (gamma) colour. That the channels are these samples
+  is inferred, but their axis order is the one assumed here.
 
 dusty8's sample 54 is at (1464, −5624, −924), about 500 units from the player start, where the
 screenshot was taken. Positions in most maps stay well inside 16 bits. The two open-world maps'
@@ -105,6 +110,7 @@ objects.
 
 - Why 43 of wasteland1's samples walk to samples far away.
 - Whether +X and +Y (the first and third colours) could be the other way round.
+- The scale between a sample's bytes and RAGE's `channelLight` values (`r_ambientChannelScale`).
 - The scale the game applies (`r_buildAmbientScale` at build time, `r_ambientChannelScale` at run
   time).
 - The open-world maps' positions.

@@ -76,9 +76,38 @@ approximation of the clip plane: a fixed drop of 160 units below the part of the
 them.
 `globalshadows2.bin` isn't used yet.
 
+RAGE's own render programs (2026-12-04, see [../engine/lighting.md](../engine/lighting.md)) settle
+the strength: the land multiplies its colour by the dim shadow value plus 0.5, so a full shadow
+halves it, in display colour. That's about 0.22 in linear light, matching the measurement above.
+They also show that no lit program samples this file, only a debug view. The game presumably reads
+it per model on the CPU.
+
+### Decoding the depths (2026-12-04, not solved)
+
+The matrix doesn't explain the stored depths in any simple way. The test points were:
+
+- 508 points on dusty8's ground, from collision traces straight down. Hits on a flat collision floor
+  at −1536 that isn't visible ground were left out.
+- About 400 entity positions from `dusty8.entities`.
+
+What was checked:
+
+- **Byte order:** little-endian is right. Neighbouring texels differ by 330 on average that way, and
+  by 9,100 read big-endian.
+- **Layout:** the texture coordinates of the ground points fall between 0 and 1. Drawn beside the
+  map, they land on the track's loop with depth growing the same way, and on flat ground the stored
+  value changes along the rows (v), as the matrix predicts.
+- **The values themselves don't fit.** Nearby flat ground points with similar projected depths read
+  values in two separate groups, about 0.34–0.45 and 0.72–0.85 of the 16-bit range. No linear
+  mapping, axis swap, flip or scale of the texture coordinates gave a good fit; the best correlation
+  was about 0.6 to 0.77.
+
+So the encoding has something more: perhaps a second projection, a split layout or another depth
+format.
+
 ## Open questions
 
 - How the game compares a model's depth with the map (bias, filtering).
-- Whether full density really means as dark as the baked shadows; a retail screenshot of a
-  vehicle's shadow next to a baked one would settle it.
+- How the stored depths are encoded (above).
+- How the game uses the map per model: one point or several, and whether the change fades.
 - Why there's a `2` in the name, and whether a first version exists in older builds.
